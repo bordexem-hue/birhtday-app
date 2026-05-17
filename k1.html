@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sinnu Babu! 🎁</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fed6e3 0%, #a8c1ef 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Audio Overlay Screen */
+        .audio-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            transition: opacity 0.5s ease;
+        }
+
+        .play-btn {
+            padding: 16px 36px;
+            font-size: 18px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ff7675, #ff9f43);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 118, 117, 0.4);
+            margin-top: 20px;
+        }
+
+        /* Card Container */
+        .card-container {
+            width: 340px;
+            height: 520px;
+            perspective: 1500px;
+            display: none;
+            z-index: 10;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 25px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #ff7675, #ef5777);
+            color: white;
+            border: 5px solid rgba(255,255,255,0.25);
+        }
+
+        .baby-photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            margin-bottom: 15px;
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        .gift-icon {
+            font-size: 35px;
+            margin-bottom: 5px;
+        }
+
+        .card-front h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 42px;
+        }
+
+        .hint-text {
+            font-size: 13px;
+            opacity: 0.85;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 15px;
+            border-radius: 20px;
+            margin-top: 15px;
+        }
+
+        .card-back {
+            background: #ffffff;
+            color: #2d3436;
+            transform: rotateY(180deg);
+            border: 5px solid #ff7675;
+            justify-content: space-between;
+        }
+
+        .back-header {
+            color: #ef5777;
+            font-size: 26px;
+            font-weight: 600;
+        }
+
+        .message-box {
+            font-size: 20px;
+            line-height: auto;
+            color: #4a4a4a;
+        }
+
+        .signature {
+            font-size: 14px;
+            font-weight: 600;
+            color: #6c5ce7;
+            background: #f1f0ff;
+            padding: 8px 20px;
+            border-radius: 15px;
+        }
+
+        /* Fixed Floating Balloons CSS */
+        .balloon {
+            width: 50px;
+            height: 65px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            position: absolute;
+            bottom: -80px;
+            z-index: 2;
+            animation: flyUpward 7s linear infinite;
+            cursor: pointer;
+            box-shadow: inset -5px -5px 10px rgba(0,0,0,0.1), 2px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 24px;
+            width: 2px;
+            height: 15px;
+            background-color: rgba(0, 0, 0, 0.15);
+        }
+
+        @keyframes flyUpward {
+            0% {
+                bottom: -80px;
+                transform: translateX(0) rotate(0deg);
+                opacity: 0.9;
+            }
+            50% {
+                transform: translateX(40px) rotate(10deg);
+            }
+            100% {
+                bottom: 110vh;
+                transform: translateX(-40px) rotate(-10deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="audio-overlay" id="overlay">
+        <h2 style="color: #ff7675;">Sinnu Babu ke liye ek surprise hai! 🎁</h2>
+        <!-- <p style="color: #666; margin-top: 10px;">Khusbu Sister ki taraf se...</p> -->
+        <button class="play-btn" onclick="startSurprise()">Open Surprise & Play Music 🎵</button>
+    </div>
+
+    <div class="card-container" id="cardContainer">
+        <div class="card" id="myCard" onclick="toggleFlip()">
+            <div class="card-front">
+                <img src="sin.jpeg" alt="Sinnu Babu" class="baby-photo">
+                <div class="gift-icon">🎁</div>
+                <h2>Happy Birthday!</h2>
+                <div class="hint-text">Touch karo kholne ke liye ✨</div>
+            </div>
+            <div class="card-back">
+                <div class="back-header">🎉 Birthday Wish! 🎉</div>
+                <div class="message-box">
+                    Happy Birthday to my favourite one ✨🤍<br><br>
+                    You make everything feel better just by being around.<br><br>
+                    I hope your day is filled with happiness, love, and all the little things that make you smile.<br><br>
+                    Stay the same beautiful soul always ✨🎂
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="arh.mp4" type="audio/ogg">
+    </audio>
+
+    <script>
+        const colors = ['#ff4757', '#2ed573', '#1e90ff', '#ffa502', '#ff6b81', '#70a1ff', '#eccc68', '#m71ff'];
+
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+            
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            // Gubbare screen ki side areas se zyada niklenge taaki beech ka card na chupe
+            const randomLeft = Math.random() * 92; 
+            const randomDuration = 5 + Math.random() * 4; 
+
+            balloon.style.backgroundColor = randomColor;
+            balloon.style.left = randomLeft + '%';
+            balloon.style.animationDuration = randomDuration + 's';
+
+            // Hover (Mouseover) effect se gubbara phatne ke liye
+            balloon.addEventListener('mouseover', () => {
+                balloon.style.transform = 'scale(0)';
+                setTimeout(() => balloon.remove(), 100);
+            });
+
+            document.body.appendChild(balloon);
+
+            // Screen se upar jane ke baad element delete ho jayega taaki browser hang na ho
+            setTimeout(() => {
+                balloon.remove();
+            }, randomDuration * 1000);
+        }
+
+        function startSurprise() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('cardContainer').style.display = 'block';
+            
+            var audio = document.getElementById('bgMusic');
+            audio.volume = 0.5;
+            audio.play().catch(function(error) {
+                console.log("Audio play permission handled.");
+            });
+
+            // Pehle se hi kuch gubbare turant banana shuru karega
+            for (let i = 0; i < 15; i++) {
+                setTimeout(createBalloon, i * 200);
+            }
+            
+            // Har 1 second me naye gubbare side se upar aate rahenge
+            setInterval(createBalloon, 1000);
+        }
+     
+        function toggleFlip() {
+            document.getElementById('myCard').classList.toggle('flipped');
+        }
+    </script>
+</body>
+</html>
